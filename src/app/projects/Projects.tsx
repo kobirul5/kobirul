@@ -15,7 +15,7 @@ import { projects, type Project } from "@/data/projectss";
 
 export default function Projects() {
   const [project, setProject] = useState<Project>(projects[0]);
-  // when swiper slide change then update state 
+  // when swiper slide change then update current project state
   const handleChange = (swiper: { activeIndex: number }) => {
     const currentIndex = swiper.activeIndex;
     setProject(projects[currentIndex]);

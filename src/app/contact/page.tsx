@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 
 const ContactMe = () => {
   const form = useRef<HTMLFormElement>(null);
+  // send email state
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
