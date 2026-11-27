@@ -6,6 +6,7 @@ import {
   SiMongodb, SiExpress, SiNextdotjs, SiTailwindcss,
   SiRedux, SiTypescript, SiMongoose, SiReduxsaga,
   SiPrisma, SiPostgresql, SiJsonwebtokens, SiNginx, SiGithub,
+  SiGo,
 } from "react-icons/si";
 import { TbWebhook } from "react-icons/tb";
 import { BsServer } from "react-icons/bs";
@@ -28,6 +29,7 @@ const skills: Skill[] = [
   { name: "RTK Query",     icon: <SiReduxsaga />,     category: "Frontend",   color: "#A78BFA" },
   { name: "Tailwind CSS",  icon: <SiTailwindcss />,   category: "Frontend",   color: "#38BDF8" },
   { name: "Node.js",       icon: <FaNodeJs />,        category: "Backend",    color: "#6DBF4A" },
+  { name: "Go",            icon: <SiGo />,             category: "Backend",    color: "#00ADD8" },
   { name: "Express.js",    icon: <SiExpress />,       category: "Backend",    color: "#40444b", darkColor: "#ffffff" },
   { name: "MongoDB",       icon: <SiMongodb />,       category: "Backend",    color: "#4DB33D" },
   { name: "Mongoose",      icon: <SiMongoose />,      category: "Backend",    color: "#EF4444" },
