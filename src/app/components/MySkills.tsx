@@ -202,8 +202,7 @@ function FanCarousel() {
                   className="font-semibold text-center leading-tight px-2"
                   style={{
                     fontSize: 15,
-                    color: activeColor,
-                    textShadow: `0 0 8px ${activeColor}aa`,
+                    color: "var(--color-foreground)",
                     maxWidth: CARD_W - 12,
                     whiteSpace: "nowrap",
                     overflow: "hidden",
@@ -219,7 +218,7 @@ function FanCarousel() {
                   style={{
                     background: `${activeColor}18`,
                     border:     `1px solid ${activeColor}44`,
-                    color:      activeColor,
+                    color:      "var(--color-foreground)",
                   }}
                 >
                   {skill.category}
