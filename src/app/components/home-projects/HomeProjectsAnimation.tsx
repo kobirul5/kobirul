@@ -144,10 +144,10 @@ export default function HomeProjectsAnimation({
 
   return (
     <div ref={containerRef} className="relative h-[420vh] w-full">
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-between pt-20 pb-6 px-6">
+      <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-between pt-20 pb-6 px-6 bg-[radial-gradient(ellipse_at_center,rgba(255,100,33,0.12)_0%,transparent_72%)]">
         {/* Subtle Ambient Glows */}
-        <div className="pointer-events-none absolute top-12 right-12 w-80 h-80 rounded-full bg-primaryColor/25 blur-[110px] opacity-40" />
-        <div className="pointer-events-none absolute bottom-12 left-12 w-72 h-72 rounded-full bg-primaryColor/15 blur-[100px] opacity-30" />
+        <div className="pointer-events-none absolute top-12 right-12 w-96 h-96 rounded-full bg-primaryColor/30 blur-[115px] opacity-55" />
+        <div className="pointer-events-none absolute bottom-12 left-12 w-80 h-80 rounded-full bg-primaryColor/25 blur-[105px] opacity-45" />
 
         {/* Main Animated Stage */}
         <div className="relative flex-1 flex items-center justify-center w-full max-w-7xl mx-auto">

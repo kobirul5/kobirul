@@ -15,7 +15,7 @@ export default function HomeProjectsSection() {
   return (
     <section
       aria-label="Featured Projects"
-      className="relative -mx-5"
+      className="relative -mx-5 bg-linear-to-b from-background via-primaryColor/10 to-background dark:via-primaryColor/12"
     >
       {shouldReduceMotion ? (
         /* Reduced Motion Accessible Layout */
