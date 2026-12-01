@@ -22,7 +22,7 @@ const BannerPhoto = () => {
           className="w-full max-w-[300px] lg:max-w-[600px] aspect-[2148/2474] relative z-10"
         >
           <div className="w-100 h-100 z-[-1] bg-primaryColor/50 rounded-[50px] blur-[100px] opacity-40 animate-pulse absolute inset-0"></div>
-          <ShatterImage imageUrl="/assets/kobirul4.webp" rows={20} cols={20} />
+          <ShatterImage imageUrl="/assets/kobirul4.png" rows={20} cols={20} />
         </motion.div>
       </motion.div>
     </div>

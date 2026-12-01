@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Monoton&display=swap");
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -54,13 +56,13 @@
 }
 
 .jetbrains-mono {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: "JetBrains Mono", serif;
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
 }
 .logo-font {
-  font-family: var(--font-monoton), serif;
+  font-family: "Monoton", serif;
   font-weight: 400;
   font-style: normal;
 }

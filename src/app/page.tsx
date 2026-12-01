@@ -1,21 +1,11 @@
-import dynamic from "next/dynamic";
 import Banner from "./components/Banner";
 import MySkills from "./components/MySkills";
+import GithubCalendarSection from "./components/GithubCalendarSection";
 import HomeProjectsSection from "./components/home-projects/HomeProjectsSection";
+import Education from "@/components/Education/Education";
+import Experience from "@/components/Experience/Experience";
 import Heading from "@/components/Heading";
-
-const GithubCalendarSection = dynamic(
-  () => import("./components/GithubCalendarSection")
-);
-const BackendProjects = dynamic(
-  () => import("./components/BackendProjects")
-);
-const Experience = dynamic(
-  () => import("@/components/Experience/Experience")
-);
-const Education = dynamic(
-  () => import("@/components/Education/Education")
-);
+import BackendProjects from "./components/BackendProjects";
 
 import { createMetadata } from "@/lib/seo";
 
