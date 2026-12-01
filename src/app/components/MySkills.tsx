@@ -10,7 +10,7 @@ import {
 } from "react-icons/si";
 import { TbWebhook } from "react-icons/tb";
 import { BsServer } from "react-icons/bs";
-import { motion, useAnimationFrame } from "framer-motion";
+import { motion, useAnimationFrame } from "motion/react";
 import Heading from "@/components/Heading";
 
 interface Skill {
@@ -73,11 +73,27 @@ function FanCarousel() {
     return () => observer.disconnect();
   }, []);
 
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInViewRef = useRef(true);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isInViewRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const pausedRef = useRef(isPaused);
   pausedRef.current = isPaused || isDragging;
 
   useAnimationFrame((_, delta) => {
-    if (pausedRef.current) return;
+    if (pausedRef.current || !isInViewRef.current) return;
     offsetRef.current = (offsetRef.current + delta * SPEED) % n;
     // ensure positive offset for modulo arithmetic later
     if (offsetRef.current < 0) offsetRef.current += n;
@@ -108,6 +124,7 @@ function FanCarousel() {
   return (
     /* perspective container – full viewport width */
     <div
+      ref={containerRef}
       className={`relative select-none w-full ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => { setIsPaused(false); setIsDragging(false); }}

@@ -17,84 +17,109 @@ export default function ShatterImage({
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let animationFrameId: number;
+    const container = containerRef.current;
+    if (!container) return;
+
+    let animationFrameId = 0;
+    let isRunning = false;
     let currentMouseX = -1000;
     let currentMouseY = -1000;
     let targetMouseX = -1000;
     let targetMouseY = -1000;
     let isMouseInside = false;
+    let containerW = container.offsetWidth;
+    let containerH = container.offsetHeight;
 
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      targetMouseX = e.clientX - rect.left;
-      targetMouseY = e.clientY - rect.top;
-      isMouseInside = true;
-    };
+    const resizeObserver = new ResizeObserver(([entry]) => {
+      containerW = entry.contentRect.width;
+      containerH = entry.contentRect.height;
+    });
+    resizeObserver.observe(container);
 
-    const handleMouseLeave = () => {
-      isMouseInside = false;
-      targetMouseX = -1000;
-      targetMouseY = -1000;
-    };
+    const boxRecords = Array.from(
+      container.querySelectorAll<HTMLElement>('.shatter-box')
+    ).map((el, index) => ({
+      el,
+      row: Math.floor(index / cols),
+      col: index % cols,
+      lastIntensity: '0.000',
+    }));
 
     const updateBoxes = () => {
-      if (!containerRef.current) return;
-
       currentMouseX += (targetMouseX - currentMouseX) * 0.2;
       currentMouseY += (targetMouseY - currentMouseY) * 0.2;
 
-      const boxes = containerRef.current.querySelectorAll('.shatter-box');
-      const radius = 90; // Tighter radius to match screenshot
-      const containerW = containerRef.current.offsetWidth;
-      const containerH = containerRef.current.offsetHeight;
+      const radius = 90;
+      const boxW = containerW / cols;
+      const boxH = containerH / rows;
+      let hasActiveIntensity = false;
 
-      boxes.forEach((box: Element) => {
-        const htmlBox = box as HTMLElement;
-        const col = parseFloat(htmlBox.style.getPropertyValue('--col'));
-        const row = parseFloat(htmlBox.style.getPropertyValue('--row'));
-        const boxW = containerW / cols;
-        const boxH = containerH / rows;
-
-        const boxX = (col * boxW) + (boxW / 2);
-        const boxY = (row * boxH) + (boxH / 2);
+      for (let i = 0; i < boxRecords.length; i++) {
+        const record = boxRecords[i];
+        const boxX = record.col * boxW + boxW / 2;
+        const boxY = record.row * boxH + boxH / 2;
 
         const dx = boxX - currentMouseX;
         const dy = boxY - currentMouseY;
         const dist = Math.sqrt(dx * dx + dy * dy);
 
         let intensity = 0;
-
         if (dist < radius && dist > 0 && isMouseInside) {
-          // Sharp curve to make a defined hole
           intensity = 1 - Math.pow(dist / radius, 1.2);
           if (intensity > 1) intensity = 1;
         }
 
-        const currentIntensity = htmlBox.getAttribute('data-intensity');
-        const newIntensity = intensity.toFixed(3);
-
-        if (currentIntensity !== newIntensity) {
-          htmlBox.style.setProperty('--intensity', newIntensity);
-          htmlBox.setAttribute('data-intensity', newIntensity);
+        if (intensity > 0.001) {
+          hasActiveIntensity = true;
         }
-      });
 
-      animationFrameId = requestAnimationFrame(updateBoxes);
+        const newIntensity = intensity.toFixed(3);
+        if (record.lastIntensity !== newIntensity) {
+          record.el.style.setProperty('--intensity', newIntensity);
+          record.lastIntensity = newIntensity;
+        }
+      }
+
+      if (isMouseInside || hasActiveIntensity) {
+        animationFrameId = requestAnimationFrame(updateBoxes);
+      } else {
+        isRunning = false;
+      }
     };
 
-    const container = containerRef.current;
-    if (container) {
-      container.addEventListener('mousemove', handleMouseMove);
-      container.addEventListener('mouseleave', handleMouseLeave);
-      animationFrameId = requestAnimationFrame(updateBoxes);
-    }
+    const startLoop = () => {
+      if (!isRunning) {
+        isRunning = true;
+        animationFrameId = requestAnimationFrame(updateBoxes);
+      }
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = container.getBoundingClientRect();
+      targetMouseX = e.clientX - rect.left;
+      targetMouseY = e.clientY - rect.top;
+      if (!isMouseInside) {
+        currentMouseX = targetMouseX;
+        currentMouseY = targetMouseY;
+      }
+      isMouseInside = true;
+      startLoop();
+    };
+
+    const handleMouseLeave = () => {
+      isMouseInside = false;
+      targetMouseX = -1000;
+      targetMouseY = -1000;
+      startLoop();
+    };
+
+    container.addEventListener('mousemove', handleMouseMove, { passive: true });
+    container.addEventListener('mouseleave', handleMouseLeave, { passive: true });
 
     return () => {
-      if (container) {
-        container.removeEventListener('mousemove', handleMouseMove);
-        container.removeEventListener('mouseleave', handleMouseLeave);
-      }
+      resizeObserver.disconnect();
+      container.removeEventListener('mousemove', handleMouseMove);
+      container.removeEventListener('mouseleave', handleMouseLeave);
       cancelAnimationFrame(animationFrameId);
     };
   }, [cols, rows]);

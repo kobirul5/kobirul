@@ -1,5 +1,5 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useAdminMode } from "@/hooks/useAdminMode";
 import Social from "./Social";
@@ -38,7 +38,16 @@ const Footer = () => {
   };
 
   useEffect(() => {
-    void trackEvent("page-visit");
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (win.requestIdleCallback) {
+      const id = win.requestIdleCallback(() => void trackEvent("page-visit"), { timeout: 2500 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = setTimeout(() => void trackEvent("page-visit"), 1200);
+    return () => clearTimeout(timer);
   }, []);
 
   const handleTrackClick = async () => {
