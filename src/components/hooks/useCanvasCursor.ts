@@ -45,7 +45,7 @@ const useCanvasCursor = () => {
       for (var n, i = 0, a = this.nodes.length; i < a; i++)
         (t = this.nodes[i]),
           0 < i &&
-            ((n = this.nodes[i - 1]),
+          ((n = this.nodes[i - 1]),
             (t.vx += (n.x - t.x) * e),
             (t.vy += (n.y - t.y) * e),
             (t.vx += n.vx * E.dampening),
@@ -77,37 +77,57 @@ const useCanvasCursor = () => {
       ctx.closePath();
     },
   };
+  let activeTouchMoveHandler: ((e: MouseEvent | TouchEvent) => void) | null = null;
+  let activeTouchStartHandler: ((e: TouchEvent) => void) | null = null;
+
   function onMousemove(e: MouseEvent | TouchEvent) {
     function o() {
       lines = [];
       for (var e = 0; e < E.trails; e++)
         lines.push(new Line({ spring: 0.4 + (e / E.trails) * 0.025 }));
     }
-    function c(e: MouseEvent | TouchEvent) {
-      if ('touches' in e && e.touches) {
-        pos.x = (e as TouchEvent).touches[0].pageX;
-        pos.y = (e as TouchEvent).touches[0].pageY;
-      } else {
+    function updatePos(e: MouseEvent | TouchEvent) {
+      if ('touches' in e && e.touches.length) {
+        pos.x = (e as TouchEvent).touches[0].clientX;
+        pos.y = (e as TouchEvent).touches[0].clientY;
+      } else if ('clientX' in e) {
         pos.x = (e as MouseEvent).clientX;
         pos.y = (e as MouseEvent).clientY;
       }
-      e.preventDefault();
+    }
+    function c(e: MouseEvent | TouchEvent) {
+      updatePos(e);
+      if (ctx && !ctx.running && lines.length > 0) {
+        ctx.running = true;
+        render();
+      }
     }
     function l(e: TouchEvent) {
-      1 == e.touches.length &&
-        ((pos.x = e.touches[0].pageX), (pos.y = e.touches[0].pageY));
+      if (1 == e.touches.length) {
+        pos.x = e.touches[0].clientX;
+        pos.y = e.touches[0].clientY;
+        if (ctx && !ctx.running && lines.length > 0) {
+          ctx.running = true;
+          render();
+        }
+      }
     }
-    document.removeEventListener('mousemove', onMousemove),
-      document.removeEventListener('touchstart', onMousemove),
-      document.addEventListener('mousemove', c),
-      document.addEventListener('touchmove', c),
-      document.addEventListener('touchstart', l),
-      c(e),
-      o(),
+    activeTouchMoveHandler = c;
+    activeTouchStartHandler = l;
+    document.removeEventListener('mousemove', onMousemove);
+    document.removeEventListener('touchstart', onMousemove);
+    document.addEventListener('mousemove', c, { passive: true });
+    document.addEventListener('touchmove', c, { passive: true });
+    document.addEventListener('touchstart', l, { passive: true });
+    updatePos(e);
+    o();
+    if (ctx && !ctx.running) {
+      ctx.running = true;
       render();
+    }
   }
   function render() {
-    if (ctx.running) {
+    if (ctx && ctx.running) {
       ctx.globalCompositeOperation = 'source-over';
       ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
       ctx.globalCompositeOperation = 'lighter';
@@ -144,10 +164,21 @@ const useCanvasCursor = () => {
     this.vy = 0;
     this.vx = 0;
   }
+  const onFocus = () => {
+    if (ctx && !ctx.running && lines.length > 0) {
+      ctx.running = true;
+      render();
+    }
+  };
+  const onBlur = () => {
+    if (ctx) ctx.running = false;
+  };
   const renderCanvas = function () {
     const canvas = document.getElementById('canvas') as HTMLCanvasElement;
+    if (!canvas) return;
     ctx = canvas.getContext('2d');
-    ctx.running = true;
+    if (!ctx) return;
+    ctx.running = false;
     ctx.frame = 1;
     f = new n({
       phase: Math.random() * 2 * Math.PI,
@@ -155,19 +186,12 @@ const useCanvasCursor = () => {
       frequency: 0.0015,
       offset: 285,
     });
-    document.addEventListener('mousemove', onMousemove);
-    document.addEventListener('touchstart', onMousemove);
+    document.addEventListener('mousemove', onMousemove, { passive: true });
+    document.addEventListener('touchstart', onMousemove, { passive: true });
     document.body.addEventListener('orientationchange', resizeCanvas);
-    window.addEventListener('resize', resizeCanvas);
-    window.addEventListener('focus', () => {
-      if (!ctx.running) {
-        ctx.running = true;
-        render();
-      }
-    });
-    window.addEventListener('blur', () => {
-      ctx.running = true;
-    });
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    window.addEventListener('focus', onFocus);
+    window.addEventListener('blur', onBlur);
     resizeCanvas();
   };
   useEffect(() => {
@@ -176,8 +200,17 @@ const useCanvasCursor = () => {
       if (ctx) ctx.running = false;
       document.removeEventListener('mousemove', onMousemove);
       document.removeEventListener('touchstart', onMousemove);
+      if (activeTouchMoveHandler) {
+        document.removeEventListener('mousemove', activeTouchMoveHandler);
+        document.removeEventListener('touchmove', activeTouchMoveHandler);
+      }
+      if (activeTouchStartHandler) {
+        document.removeEventListener('touchstart', activeTouchStartHandler);
+      }
       document.body.removeEventListener('orientationchange', resizeCanvas);
       window.removeEventListener('resize', resizeCanvas);
+      window.removeEventListener('focus', onFocus);
+      window.removeEventListener('blur', onBlur);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
