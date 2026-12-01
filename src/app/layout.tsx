@@ -1,3 +1,4 @@
+import { JetBrains_Mono, Monoton } from "next/font/google";
 import CanvasCursor from "@/components/Corsor";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -8,11 +9,25 @@ import { PersonJsonLd, ProfilePageJsonLd, WebSiteJsonLd } from "@/components/Jso
 import { defaultMetadata } from "@/lib/seo";
 import { ReactNode } from "react";
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+const monoton = Monoton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-monoton",
+  display: "swap",
+});
+
 export const metadata = defaultMetadata;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${jetbrainsMono.variable} ${monoton.variable}`}>
       <head>
         <PersonJsonLd />
         <WebSiteJsonLd />
