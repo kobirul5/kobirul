@@ -1,6 +1,7 @@
 export interface Project {
   id: number;
   title: string;
+  category?: "fullstack" | "frontend";
   description: string;
   technologies?: string[];
   features?: string[];
@@ -20,6 +21,7 @@ export const projects: Project[] = [
   {
     id: 1,
     title: "Black Design Studio",
+    category: "frontend",
     description:
       "An award-winning agency portfolio and interactive web experience crafted with Next.js 16 (App Router), React 19, Tailwind CSS v4, and custom SVG animations. Features dynamic split typography, interactive collaborator showcase, circular reveal project gallery, volumetric hanging lamp 404 experience, and high-performance interactive components.",
     technologies: [
@@ -52,6 +54,7 @@ export const projects: Project[] = [
   {
     id: 2,
     title: "Friendzo - Social Platform",
+    category: "fullstack",
     description:
       "Friendzo is a full-stack social platform with a Next.js 16 client and an Express + TypeScript backend. It covers the public site, authenticated social experience, events, live messaging, profile pages, discovery flows, store and payment screens, and admin dashboards.",
     technologies: [
@@ -105,6 +108,7 @@ export const projects: Project[] = [
   {
     id: 3,
     title: "Al Huda - Islamic Learning Platform",
+    category: "fullstack",
     description:
       "Al Huda is a full-stack Islamic learning platform built with Next.js 16 and an Express + TypeScript backend. It provides Quran reading, Hadith browsing, prayer time utilities, Ramadan resources, bookmarks, authentication, profile management, AI chat support, and contact flows in a responsive modern interface.",
     technologies: [
@@ -153,6 +157,7 @@ export const projects: Project[] = [
   {
     id: 4,
     title: "SwiftLearn - Minimal LMS System",
+    category: "fullstack",
     description:
       "SwiftLearn is a modern and responsive Learning Management System (LMS) frontend built with Next.js (TypeScript) and Tailwind CSS. It provides a seamless experience for both Admins and Users with dynamic course management, module-wise lecture navigation, embedded video player, and secure role-based access.",
     technologies: [
@@ -324,6 +329,7 @@ export const projects: Project[] = [
   {
     id: 9,
     title: "CareerClimb - Your Career Partner",
+    category: "frontend",
     description:
       "A dedicated platform offering expert career guidance, professional development services, and resources to help individuals unlock their career potential and achieve their goals.",
     technologies: ["React", "Tailwind CSS", "Daisy UI", "Firebase"],

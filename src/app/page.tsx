@@ -7,6 +7,9 @@ import Heading from "@/components/Heading";
 const GithubCalendarSection = dynamic(
   () => import("./components/GithubCalendarSection")
 );
+const FrontendLandingProjects = dynamic(
+  () => import("./components/home-projects/FrontendLandingProjects")
+);
 const BackendProjects = dynamic(
   () => import("./components/BackendProjects")
 );
@@ -40,6 +43,7 @@ export default function Home() {
           <GithubCalendarSection />
         </section>
         <HomeProjectsSection />
+        <FrontendLandingProjects />
         {/* Backend API Projects */}
         <section className="relative">
           <div className="absolute top-1/2 left-0 w-48 h-48 md:w-80 md:h-80 z-[-1] bg-primaryColor/30 rounded-full blur-[70px] md:blur-[100px] opacity-30 animate-pulse"></div>
