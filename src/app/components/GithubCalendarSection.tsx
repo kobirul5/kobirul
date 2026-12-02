@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { GitHubCalendar } from "react-github-calendar";
 import Heading from "@/components/Heading";
 import { Flame, Target, BookMarked, Code2, ChevronDown } from "lucide-react";
@@ -15,6 +16,7 @@ interface GithubStats {
 const GithubCalendarSection = () => {
   const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [stats, setStats] = useState<GithubStats | null>(null);
+  const shouldReduceMotion = useReducedMotion();
   
   const currentYear = new Date().getFullYear();
   const [years, setYears] = useState<number[]>([currentYear]);
@@ -137,6 +139,15 @@ const GithubCalendarSection = () => {
     dark: ["#1e293b", "#5c2b17", "#993d18", "#cc4e1a", "#ff6421"],
   };
 
+  const statItems = stats
+    ? [
+        { label: "Contributions", value: stats.totalContributions, icon: Target },
+        { label: "Longest Streak", value: `${stats.longestStreak} Days`, icon: Flame },
+        { label: "Public Repos", value: stats.publicRepos, icon: BookMarked },
+        { label: "Top Language", value: "TypeScript", icon: Code2 },
+      ]
+    : [];
+
   return (
     <div className="flex flex-col items-center justify-center w-full my-20 overflow-hidden px-4 md:px-0">
       <style>{`
@@ -160,108 +171,149 @@ const GithubCalendarSection = () => {
         title2="Activity"
       />
 
-      <div className="w-full max-w-7xl mx-auto mt-12 relative group">
+      <motion.div
+        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        className="w-full max-w-7xl mx-auto mt-12 relative group"
+      >
         {/* Card Container */}
         <div className="relative w-full bg-background/60 backdrop-blur-2xl border border-border/50 p-6 md:p-10 rounded-4xl flex flex-col items-center justify-center">
           
           {/* GitHub Live Stats */}
           {stats && (
             <div className="w-full flex flex-wrap justify-center gap-4 md:gap-6 lg:gap-8 mb-10">
-              <div className="flex items-center gap-4 bg-primaryColor/10 px-5 md:px-6 py-4 rounded-2xl border border-primaryColor/20 transition-transform hover:-translate-y-1">
-                <Target className="text-primaryColor" size={28} />
-                <div className="flex flex-col">
-                  <span className="text-sm text-foreground/70 font-medium">Contributions</span>
-                  <span className="text-2xl font-bold text-foreground">{stats.totalContributions}</span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4 bg-primaryColor/10 px-5 md:px-6 py-4 rounded-2xl border border-primaryColor/20 transition-transform hover:-translate-y-1">
-                <Flame className="text-primaryColor" size={28} />
-                <div className="flex flex-col">
-                  <span className="text-sm text-foreground/70 font-medium">Longest Streak</span>
-                  <span className="text-2xl font-bold text-foreground">{stats.longestStreak} Days</span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4 bg-primaryColor/10 px-5 md:px-6 py-4 rounded-2xl border border-primaryColor/20 transition-transform hover:-translate-y-1">
-                <BookMarked className="text-primaryColor" size={28} />
-                <div className="flex flex-col">
-                  <span className="text-sm text-foreground/70 font-medium">Public Repos</span>
-                  <span className="text-2xl font-bold text-foreground">{stats.publicRepos}</span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4 bg-primaryColor/10 px-5 md:px-6 py-4 rounded-2xl border border-primaryColor/20 transition-transform hover:-translate-y-1">
-                <Code2 className="text-primaryColor" size={28} />
-                <div className="flex flex-col">
-                  <span className="text-sm text-foreground/70 font-medium">Top Language</span>
-                  <span className="text-2xl font-bold text-foreground">TypeScript</span>
-                </div>
-              </div>
+              {statItems.map((item, index) => {
+                const Icon = item.icon;
+                return (
+                  <motion.div
+                    key={item.label}
+                    initial={
+                      shouldReduceMotion
+                        ? { opacity: 1 }
+                        : { opacity: 0, y: 16, scale: 0.96 }
+                    }
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    whileHover={
+                      shouldReduceMotion
+                        ? undefined
+                        : { y: -4, transition: { duration: 0.2, ease: "easeOut" } }
+                    }
+                    transition={{
+                      duration: 0.4,
+                      delay: index * 0.08,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="flex items-center gap-4 bg-primaryColor/10 px-5 md:px-6 py-4 rounded-2xl border border-primaryColor/20 transition-colors hover:border-primaryColor/40"
+                  >
+                    <Icon className="text-primaryColor" size={28} />
+                    <div className="flex flex-col">
+                      <span className="text-sm text-foreground/70 font-medium">{item.label}</span>
+                      <span className="text-2xl font-bold text-foreground">{item.value}</span>
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
           )}
 
           {/* GitHub Calendar Container */}
-          <div className="w-full flex flex-col xl:flex-row gap-6 mt-8">
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full flex flex-col xl:flex-row gap-6 mt-8"
+          >
             {/* Calendar & Header */}
             <div className="flex-1 border border-border/50 rounded-xl p-4 md:p-6 bg-background/40">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-                <span className="text-foreground text-sm md:text-base font-medium">
-                  {yearContributions.toLocaleString()} contributions in {selectedYear === "last" ? "the last year" : selectedYear}
-                </span>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={String(selectedYear)}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
+                    transition={{ duration: 0.2 }}
+                    className="text-foreground text-sm md:text-base font-medium"
+                  >
+                    {yearContributions.toLocaleString()} contributions in {selectedYear === "last" ? "the last year" : selectedYear}
+                  </motion.span>
+                </AnimatePresence>
                 <button className="text-xs md:text-sm text-foreground/70 hover:text-foreground flex items-center gap-1 transition-colors">
                   Contribution settings <ChevronDown size={14} />
                 </button>
               </div>
               <div className="w-full overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-primaryColor/20 scrollbar-track-transparent">
-                <div className="min-w-max flex justify-center">
-                  <GitHubCalendar
-                    username="kobirul5"
-                    colorScheme={theme}
-                    theme={customTheme}
-                    blockSize={15}
-                    blockMargin={5}
-                    fontSize={14}
-                    year={selectedYear}
-                    showTotalCount={false}
-                    tooltips={{
-                      activity: {
-                        text: (activity) => {
-                          const date = new Date(activity.date);
-                          const formattedDate = date.toLocaleDateString("en-US", { 
-                            month: "short", 
-                            day: "numeric", 
-                            year: "numeric" 
-                          });
-                          return `${activity.count} contribution${activity.count !== 1 ? 's' : ''} on ${formattedDate}`;
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={String(selectedYear)}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
+                    transition={{ duration: 0.24, ease: "easeOut" }}
+                    className="min-w-max flex justify-center"
+                  >
+                    <GitHubCalendar
+                      username="kobirul5"
+                      colorScheme={theme}
+                      theme={customTheme}
+                      blockSize={15}
+                      blockMargin={5}
+                      fontSize={14}
+                      year={selectedYear}
+                      showTotalCount={false}
+                      tooltips={{
+                        activity: {
+                          text: (activity) => {
+                            const date = new Date(activity.date);
+                            const formattedDate = date.toLocaleDateString("en-US", { 
+                              month: "short", 
+                              day: "numeric", 
+                              year: "numeric" 
+                            });
+                            return `${activity.count} contribution${activity.count !== 1 ? 's' : ''} on ${formattedDate}`;
+                          },
                         },
-                      },
-                    }}
-                  />
-                </div>
+                      }}
+                    />
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </div>
 
             {/* Year Selector */}
             <div className="flex flex-row xl:flex-col gap-2 overflow-x-auto pb-2 xl:pb-0 scrollbar-none">
-              {years.map((y) => (
-                <button
-                  key={y}
-                  onClick={() => setSelectedYear(y)}
-                  className={`px-4 md:px-5 py-2 md:py-2.5 rounded-lg text-sm text-left whitespace-nowrap transition-all ${
-                    selectedYear === y || (selectedYear === "last" && y === currentYear)
-                      ? "bg-primaryColor text-white font-medium shadow-md shadow-primaryColor/20"
-                      : "text-foreground hover:bg-foreground/5"
-                  }`}
-                >
-                  {y}
-                </button>
-              ))}
+              {years.map((y) => {
+                const isSelected =
+                  selectedYear === y || (selectedYear === "last" && y === currentYear);
+                return (
+                  <button
+                    key={y}
+                    onClick={() => setSelectedYear(y)}
+                    className={`relative px-4 md:px-5 py-2 md:py-2.5 rounded-lg text-sm text-left whitespace-nowrap transition-colors cursor-pointer ${
+                      isSelected
+                        ? "text-white font-medium"
+                        : "text-foreground hover:bg-foreground/5"
+                    }`}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="githubYearActivePill"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 rounded-lg bg-primaryColor shadow-md shadow-primaryColor/20"
+                      />
+                    )}
+                    <span className="relative z-10">{y}</span>
+                  </button>
+                );
+              })}
             </div>
-          </div>
+          </motion.div>
           
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };
