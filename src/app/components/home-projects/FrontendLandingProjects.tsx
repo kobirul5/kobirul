@@ -73,7 +73,7 @@ export default function FrontendLandingProjects() {
         </div>
 
         <div className="flex justify-center mt-10">
-          <Link href="/projects">
+          <Link href="/projects?tab=landing">
             <Button variant="outline">Explore All Projects</Button>
           </Link>
         </div>
