@@ -12,12 +12,14 @@ interface HomeProjectCardProps {
   project: Project;
   index: number;
   className?: string;
+  priority?: boolean;
 }
 
 export default function HomeProjectCard({
   project,
   index,
   className = "",
+  priority = false,
 }: HomeProjectCardProps) {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<"overview" | "features">(
@@ -61,7 +63,7 @@ export default function HomeProjectCard({
           alt={`${project.title} preview ${activeImageIndex + 1}`}
           fill
           sizes="(max-width: 768px) 92vw, (max-width: 1280px) 34vw, 420px"
-          priority={index === 0}
+          priority={priority}
           className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/55 via-black/10 to-transparent pointer-events-none" />

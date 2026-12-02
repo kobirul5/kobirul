@@ -100,12 +100,14 @@ const GithubCalendarSection = () => {
         }
         const topLanguage = Object.entries(langs).sort((a, b) => b[1] - a[1])[0]?.[0] || "N/A";
 
+        const totalLastYear = data?.total?.lastYear || 0;
         setStats({
-          totalContributions: data?.total?.lastYear || 0,
+          totalContributions: totalLastYear,
           longestStreak: longestStreak,
           publicRepos: userData?.public_repos || 0,
           topLanguage: topLanguage,
         });
+        setYearContributions(totalLastYear);
       } catch (error) {
         console.error("Failed to fetch Github stats", error);
       }
@@ -115,18 +117,12 @@ const GithubCalendarSection = () => {
   }, []);
 
   useEffect(() => {
+    if (selectedYear === "last") return;
     const fetchYearStats = async () => {
       try {
         const res = await fetch(`https://github-contributions-api.jogruber.de/v4/kobirul5?y=${selectedYear}`);
         const data = await res.json();
-        
-        let count = 0;
-        if (selectedYear === "last") {
-          count = data?.total?.lastYear || 0;
-        } else {
-          count = data?.total?.[selectedYear] || 0;
-        }
-        setYearContributions(count);
+        setYearContributions(data?.total?.[selectedYear] || 0);
       } catch (error) {
         console.error("Failed to fetch year stats", error);
       }
