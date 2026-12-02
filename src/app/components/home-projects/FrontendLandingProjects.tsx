@@ -2,16 +2,14 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { projects } from "@/data/projectss";
+import { landingProjects } from "@/data/landingProjects";
 import Heading from "@/components/Heading";
 import { Button } from "@/components/ui/button";
 import HomeProjectCard from "./HomeProjectCard";
 
 export default function FrontendLandingProjects() {
   const shouldReduceMotion = useReducedMotion();
-  const frontendProjects = projects.filter(
-    (project) => project.category === "frontend"
-  );
+  const frontendProjects = landingProjects.slice(0, 3);
 
   if (frontendProjects.length === 0) {
     return null;

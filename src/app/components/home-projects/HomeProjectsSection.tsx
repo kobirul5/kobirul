@@ -11,9 +11,7 @@ import HomeProjectsMobileAnimation from "./HomeProjectsMobileAnimation";
 
 export default function HomeProjectsSection() {
   const shouldReduceMotion = useReducedMotion();
-  const featuredProjects = projects
-    .filter((project) => project.category !== "frontend")
-    .slice(0, 3);
+  const featuredProjects = projects.slice(0, 3);
 
   return (
     <section
