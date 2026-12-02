@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { backendProjects, type BackendProject } from "@/data/backendProjects";
 import { FaServer, FaGithub, FaImages, FaGooglePlay, FaApple } from "react-icons/fa";
 import { TbPlugConnected } from "react-icons/tb";
@@ -15,9 +15,48 @@ type TabType = "overview" | "screenshots";
 export default function BackendProjects() {
   const [activeProject, setActiveProject] = useState<BackendProject>(backendProjects[0]);
   const [activeTab, setActiveTab] = useState<TabType>("overview");
+  const shouldReduceMotion = useReducedMotion();
 
   const hasScreenshots = activeProject.screenshots && activeProject.screenshots.length > 0;
   const isTogether = activeProject.appType === "together";
+
+  const cardFlipVariants = {
+    initial: shouldReduceMotion
+      ? { opacity: 0 }
+      : { opacity: 0, rotateX: -90, y: 50 },
+    animate: {
+      opacity: 1,
+      rotateX: 0,
+      y: 0,
+      transition: shouldReduceMotion
+        ? { duration: 0.2 }
+        : {
+            rotateX: {
+              duration: 0.8,
+              ease: [0.4, 0, 0.2, 1] as const,
+            },
+            y: {
+              duration: 0.8,
+              ease: [0.4, 0, 0.2, 1] as const,
+            },
+            opacity: {
+              duration: 0.2,
+              ease: "easeOut" as const,
+            },
+          },
+    },
+    exit: shouldReduceMotion
+      ? { opacity: 0 }
+      : {
+          opacity: 0,
+          rotateX: 90,
+          y: -30,
+          transition: {
+            duration: 0.24,
+            ease: [0.4, 0, 1, 1] as const,
+          },
+        },
+  };
 
   return (
     <section className="container mx-auto py-8 px-5 relative">
@@ -66,8 +105,26 @@ export default function BackendProjects() {
           ))}
         </div>
 
-        {/* Details Panel */}
-        <div className="lg:col-span-9 flex flex-col border border-border bg-primary/20 backdrop-blur-md rounded-2xl overflow-hidden shadow-xl">
+        {/* Details Panel with Center-Origin 3D Flip Stage */}
+        <div
+          className="lg:col-span-9 min-h-[520px]"
+          style={{ perspective: "1200px", perspectiveOrigin: "center center" }}
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeProject.id}
+              variants={cardFlipVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              style={{
+                transformOrigin: "center center",
+                transformStyle: "preserve-3d",
+                backfaceVisibility: "hidden",
+              }}
+              className="will-change-transform"
+            >
+              <div className="flex flex-col border border-border bg-primary/20 backdrop-blur-md rounded-2xl overflow-hidden shadow-xl">
 
           {/* Header */}
           <div className="p-5 border-b border-border bg-primary/40 flex flex-col md:flex-row md:items-start justify-between gap-4">
@@ -156,9 +213,9 @@ export default function BackendProjects() {
 
           {/* Content */}
           <div className="p-6 md:p-8 flex-1 min-h-[360px]">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
-                key={activeTab + activeProject.id}
+                key={activeTab}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
@@ -232,6 +289,9 @@ export default function BackendProjects() {
               </motion.div>
             </AnimatePresence>
           </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>
