@@ -34,6 +34,34 @@ export const landingProjects: Project[] = [
   },
   {
     id: 2,
+    title: "DERMÉA — Skin Care",
+    category: "frontend",
+    description:
+      "An editorial men's skincare storefront built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, and Motion. Features warm terracotta art direction, custom Gambarino typography, transparent portrait compositions, scroll-linked parallax, interactive product filtering, and a custom Coming Soon / 404 experience.",
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "Motion",
+      "Lucide React",
+    ],
+    features: [
+      "Art-directed skincare storefront with a peach and terracotta visual system",
+      "Scroll-linked hero, manifesto, and craft parallax with reduced-motion support",
+      "Interactive product category filtering and wishlist controls",
+      "Editorial ritual, confidence, and FAQ sections",
+      "Custom Coming Soon and 404 pages with countdown and waitlist",
+      "Responsive navigation, product cards, and shared footer",
+    ],
+    image: "https://skincareclient.vercel.app/images/craft/stone-bottles.jpg",
+    images: ["https://skincareclient.vercel.app/images/craft/stone-bottles.jpg"],
+    link: "https://skincareclient.vercel.app/",
+    github_client: "https://github.com/kobirul5/skin_care_client",
+    rowSet: false,
+  },
+  {
+    id: 3,
     title: "Poller — Eco-Friendly Energy Solutions",
     category: "frontend",
     description:
@@ -62,7 +90,7 @@ export const landingProjects: Project[] = [
     rowSet: true,
   },
   {
-    id: 3,
+    id: 4,
     title: "Care Guide - Digital Services & Business Platform",
     category: "frontend",
     description:
