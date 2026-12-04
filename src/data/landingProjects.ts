@@ -117,4 +117,32 @@ export const landingProjects: Project[] = [
     github_client: "https://github.com/kobirul5/care_guide_client",
     rowSet: false,
   },
+  {
+    id: 5,
+    title: "Payzon — Digital Wallet & Payments",
+    category: "frontend",
+    description:
+      "A responsive fintech landing page for a digital wallet and everyday payments. The frontend prototype introduces Payzon's security and payment features, with login, account creation, and waitlist actions presented as non-production placeholders.",
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "Motion",
+      "Lucide React",
+    ],
+    features: [
+      "Responsive fintech homepage with wallet card illustrations and clear account calls to action",
+      "Security overview with encryption, two-factor authentication, and regulated payment partners",
+      "Payment feature sections for transfers, bill payments, and transaction history",
+      "Three-step onboarding overview and wallet dashboard mockup",
+      "Coming Soon page with a demo countdown and browser-validated waitlist form",
+      "Custom 404 experience and shared responsive navigation and footer",
+    ],
+    image: "https://payzoncleint.vercel.app/payments/2.png",
+    images: ["https://payzoncleint.vercel.app/payments/2.png"],
+    link: "https://payzoncleint.vercel.app/",
+    github_client: "https://github.com/kobirul5/pay_zon_cleint",
+    rowSet: false,
+  },
 ];
