@@ -16,7 +16,13 @@ import { FaGithub } from "react-icons/fa6";
 import { projects, type Project } from "@/data/projectss";
 import { landingProjects } from "@/data/landingProjects";
 
-function ProjectRows({ items }: { items: Project[] }) {
+function ProjectRows({
+  items,
+  alternate = false,
+}: {
+  items: Project[];
+  alternate?: boolean;
+}) {
   return (
     <>
       {items?.map(
@@ -25,7 +31,9 @@ function ProjectRows({ items }: { items: Project[] }) {
             <div
               key={`${p.title}-${p.id}-${idx}`}
               className={`grid gap-10 my-10 lg:grid-cols-2 lg:items-start ${
-                p?.rowSet ? "" : "lg:[direction:rtl]"
+                (alternate ? idx % 2 === 0 : !p?.rowSet)
+                  ? "lg:[direction:rtl]"
+                  : ""
               }`}
             >
               <motion.div className="order-2 w-full self-start lg:order-1 lg:[direction:ltr]">
@@ -196,7 +204,7 @@ export default function Projects() {
         </TabsContent>
 
         <TabsContent value="landing">
-          <ProjectRows items={landingProjects} />
+          <ProjectRows items={landingProjects} alternate />
         </TabsContent>
       </Tabs>
     </motion.section>
