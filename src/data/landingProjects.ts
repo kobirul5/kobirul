@@ -145,4 +145,32 @@ export const landingProjects: Project[] = [
     github_client: "https://github.com/kobirul5/pay_zon_cleint",
     rowSet: false,
   },
+  {
+    id: 6,
+    title: "Solenzé — Luxury Watch Storefront",
+    category: "frontend",
+    description:
+      "A dark-themed luxury watch storefront prototype built with Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS v4. Features Cormorant Garamond editorial typography, an asymmetric signature collections bento grid, featured timepieces, a craftsmanship story section, live client-side timepiece search, and a Motion-animated /coming-soon waitlist experience.",
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "Motion",
+      "Lucide React",
+    ],
+    features: [
+      "Navigation bar with smooth section anchors, responsive mobile drawer, and live client-side timepiece search",
+      "Editorial hero with Cormorant Garamond small-caps typography, story preview card, and reviewer rating display",
+      "Asymmetric signature collections bento grid (Classic, Modern, Limited Edition, Women) with 2x2 mobile layout",
+      "Featured timepieces showcase featuring Aurora Chronograph, Eterna Classic, Celeste Moonphase, and Regal Automatic",
+      "Full-width lifestyle banner, Craftsmanship Beyond Time editorial section, and footer with SOLENZÉ watermark",
+      "Dedicated /coming-soon experience with a Motion-animated HangingLamp, countdown timer, and validated waitlist form",
+    ],
+    image: "/Solenze/soloenze.png",
+    images: ["/Solenze/soloenze.png"],
+    link: "https://solenze.vercel.app/",
+    github_client: "https://github.com/kobirul5/solenze",
+    rowSet: false,
+  },
 ];
