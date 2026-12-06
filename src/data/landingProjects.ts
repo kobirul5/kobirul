@@ -90,7 +90,7 @@ export const landingProjects: Project[] = [
     rowSet: true,
   },
   {
-    id: 7,
+    id: 4,
     title: "Tormynak Contracting — Custom Closets & Home Storage",
     category: "frontend",
     description:
@@ -116,7 +116,7 @@ export const landingProjects: Project[] = [
     rowSet: false,
   },
   {
-    id: 4,
+    id: 5,
     title: "Care Guide - Digital Services & Business Platform",
     category: "frontend",
     description:
@@ -144,7 +144,7 @@ export const landingProjects: Project[] = [
     rowSet: false,
   },
   {
-    id: 5,
+    id: 6,
     title: "Payzon — Digital Wallet & Payments",
     category: "frontend",
     description:
@@ -172,7 +172,7 @@ export const landingProjects: Project[] = [
     rowSet: false,
   },
   {
-    id: 6,
+    id: 7,
     title: "Solenzé — Luxury Watch Storefront",
     category: "frontend",
     description:
