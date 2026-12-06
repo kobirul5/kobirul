@@ -2,32 +2,6 @@ import type { Project } from "./projectss";
 
 export const landingProjects: Project[] = [
   {
-    id: 7,
-    title: "Tormynak Contracting — Custom Closets & Home Storage",
-    category: "frontend",
-    description:
-      "A modern landing page for a custom closets and architectural home storage brand, built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and Motion. Showcases tailored storage, featured projects, design solutions, the installation process, and client testimonials.",
-    technologies: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS v4",
-      "Motion",
-      "Lucide React",
-    ],
-    features: [
-      "Responsive marketing experience for custom closets and home storage",
-      "Interactive featured projects, expandable solutions, and material finish controls",
-      "Consultation process, testimonials, and contact conversion sections",
-      "Reduced-motion support and custom Coming Soon / 404 experiences",
-      "Consultation and social actions are frontend placeholders without CRM integration",
-    ],
-    image: "/tormynak/Tormynak.png",
-    images: ["/tormynak/Tormynak.png"],
-    github_client: "https://github.com/kobirul5/tormynak_contracting_client",
-    rowSet: false,
-  },
-  {
     id: 1,
     title: "Black Design Studio",
     category: "frontend",
@@ -114,6 +88,32 @@ export const landingProjects: Project[] = [
     link: "https://poller-client-kappa.vercel.app/",
     github_client: "https://github.com/kobirul5/poller_client",
     rowSet: true,
+  },
+  {
+    id: 7,
+    title: "Tormynak Contracting — Custom Closets & Home Storage",
+    category: "frontend",
+    description:
+      "A modern landing page for a custom closets and architectural home storage brand, built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and Motion. Showcases tailored storage, featured projects, design solutions, the installation process, and client testimonials.",
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Motion",
+      "Lucide React",
+    ],
+    features: [
+      "Responsive marketing experience for custom closets and home storage",
+      "Interactive featured projects, expandable solutions, and material finish controls",
+      "Consultation process, testimonials, and contact conversion sections",
+      "Reduced-motion support and custom Coming Soon / 404 experiences",
+      "Consultation and social actions are frontend placeholders without CRM integration",
+    ],
+    image: "/tormynak/Tormynak.png",
+    images: ["/tormynak/Tormynak.png"],
+    github_client: "https://github.com/kobirul5/tormynak_contracting_client",
+    rowSet: false,
   },
   {
     id: 4,
